@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Котик и девочка</title>
+<style>
+body {
+margin: 0;
+background: #888;
+overflow: hidden;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: flex-end;
+font-family: sans-serif;
+}
+
+.scene {
+position: relative;
+width: 100%;
+height: 100%;
+}
+
+/* Котик /
+.cat {
+position: absolute;
+bottom: 50px;
+left: -80px;
+width: 60px;
+height: 40px;
+background: black;
+border-radius: 50% 50% 50% 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.cat-eye {
+width: 10px;
+height: 10px;
+background: #00f;
+border-radius: 50%;
+margin: 0 2px;
+}
+
+/ Девочка /
+.girl {
+position: absolute;
+bottom: 50px;
+right: 50px;
+width: 40px;
+height: 80px;
+background: #222;
+border-radius: 50% 50% 10% 10%;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+opacity: 0;
+transition: opacity 1s;
+}
+
+.girl-head {
+width: 10px;
+height: 10px;
+background: black;
+border-radius: 50%;
+margin-top: 5px;
+}
+
+/ Сердечки /
+.heart {
+position: absolute;
+width: 10px;
+height: 10px;
+background: red;
+transform: rotate(-45deg);
+border-radius: 50% 50% 0 0;
+opacity: 0;
+}
+
+</style>
+</head>
+<body>
+<div class="scene">
+<div class="cat">
+<div class="cat-eye"></div>
+<div class="cat-eye"></div>
+</div>
+<div class="girl">
+<div class="girl-head"></div>
+</div>
+</div>
+
+<script>
+const cat = document.querySelector('.cat');
+const girl = document.querySelector('.girl');
+
+let catPos = -80;
+const catSpeed = 1; // пикселей за шаг
+const targetPos = window.innerWidth - 150;
+
+function moveCat() {
+catPos += catSpeed;
+cat.style.left = catPos + 'px';
+if (catPos < targetPos) {
+requestAnimationFrame(moveCat);
+} else {
+girl.style.opacity = 1;
+createHearts();
+}
+}
+
+function createHearts() {
+for (let i = 0; i < 5; i++) {
+const heart = document.createElement('div');
+heart.classList.add('heart');
+heart.style.left = (window.innerWidth - 130) + 'px';
+heart.style.bottom = '90px';
+document.body.appendChild(heart);
+animateHeart(heart, i100);
+}
+}
+
+function animateHeart(heart, delay) {
+let pos = 0;
+let opacity = 1;
+setTimeout(() => {
+const interval = setInterval(() => {
+heart.style.bottom = (90 + pos) + 'px';
+heart.style.opacity = opacity;
+heart.style.left = (parseInt(heart.style.left) + Math.sin(pos/5)*2) + 'px';
+pos += 1;
+opacity -= 0.01;
+if (opacity <= 0) {
+heart.remove();
+clearInterval(interval);
+}
+}, 20);
+}, delay);
+}
+
+moveCat();
+</script>
+</body>
+</html>
